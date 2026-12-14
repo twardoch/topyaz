@@ -27,23 +27,23 @@ topyaz video shaky.mov --interpolate --fps=60 --stabilize
 
 ## Flags
 
-| Flag | Default | Meaning |
-|---|---|---|
-| `--model` | `amq-13` | Enhancement model (see below). |
-| `--scale` | `2` | Upscale factor. |
-| `--fps` | — | Target frame rate (drives interpolation). |
-| `--codec` | `hevc_videotoolbox` | Output codec. |
-| `--quality` | `18` | Encoder quality (lower is higher quality). |
-| `--denoise` | — | Noise reduction, 1–100. |
-| `--details` | — | Detail recovery, 1–100. |
-| `--halo` | — | Halo reduction, 1–100. |
-| `--blur` | — | Deblur strength, 1–100. |
-| `--compression` | — | Compression-artifact recovery, 1–100. |
-| `--custom_filters` | — | Raw ffmpeg filter string, passed through verbatim. |
-| `--device` | `0` | GPU device index (`-1` for CPU). |
-| `--output` | — | Output file or directory. |
-| `--stabilize` | off | Enable stabilization. |
-| `--interpolate` | off | Enable frame interpolation. |
+| Flag               | Default             | Meaning                                            |
+| ------------------ | ------------------- | -------------------------------------------------- |
+| `--model`          | `amq-13`            | Enhancement model (see below).                     |
+| `--scale`          | `2`                 | Upscale factor.                                    |
+| `--fps`            | —                   | Target frame rate (drives interpolation).          |
+| `--codec`          | `hevc_videotoolbox` | Output codec.                                      |
+| `--quality`        | `18`                | Encoder quality (lower is higher quality).         |
+| `--denoise`        | —                   | Noise reduction, 1–100.                            |
+| `--details`        | —                   | Detail recovery, 1–100.                            |
+| `--halo`           | —                   | Halo reduction, 1–100.                             |
+| `--blur`           | —                   | Deblur strength, 1–100.                            |
+| `--compression`    | —                   | Compression-artifact recovery, 1–100.              |
+| `--custom_filters` | —                   | Raw ffmpeg filter string, passed through verbatim. |
+| `--device`         | `0`                 | GPU device index (`-1` for CPU).                   |
+| `--output`         | —                   | Output file or directory.                          |
+| `--stabilize`      | off                 | Enable stabilization.                              |
+| `--interpolate`    | off                 | Enable frame interpolation.                        |
 
 ## Models
 
@@ -53,5 +53,6 @@ Video AI also ships Proteus, Gaia, and other families — pass their codes direc
 Run `topyaz info` to confirm your Video AI install and its bundled models.
 
 {: .note }
+
 > `--custom_filters` is an escape hatch: whatever you pass is handed to ffmpeg
 > unchanged. Use it for filters `topyaz` does not expose yet.

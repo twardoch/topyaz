@@ -34,17 +34,17 @@ the `*_strength` and `*_model` flags tune each stage.
 
 ## Core flags
 
-| Flag | Default | Meaning |
-|---|---|---|
-| `--preset` | `auto` | Named Photo AI preset, or `auto` for Autopilot. |
-| `--format_output` | `preserve` | Output format: `preserve`, `jpg`, `png`, `tiff`, `dng`. |
-| `--quality` | `95` | JPEG quality, 1–100. |
-| `--compression` | `6` | PNG compression, 0–10. |
-| `--bit_depth` | `8` | Output bit depth (`8` or `16`). |
-| `--tiff_compression` | `lzw` | TIFF compression: `none`, `lzw`, `zip`. |
-| `--output` | — | Output file or directory. |
-| `--show_settings` | off | Print the resolved settings and exit without processing. |
-| `--override_autopilot` | off | Ignore Autopilot and use the flags you pass. |
+| Flag                   | Default    | Meaning                                                  |
+| ---------------------- | ---------- | -------------------------------------------------------- |
+| `--preset`             | `auto`     | Named Photo AI preset, or `auto` for Autopilot.          |
+| `--format_output`      | `preserve` | Output format: `preserve`, `jpg`, `png`, `tiff`, `dng`.  |
+| `--quality`            | `95`       | JPEG quality, 1–100.                                     |
+| `--compression`        | `6`        | PNG compression, 0–10.                                   |
+| `--bit_depth`          | `8`        | Output bit depth (`8` or `16`).                          |
+| `--tiff_compression`   | `lzw`      | TIFF compression: `none`, `lzw`, `zip`.                  |
+| `--output`             | —          | Output file or directory.                                |
+| `--show_settings`      | off        | Print the resolved settings and exit without processing. |
+| `--override_autopilot` | off        | Ignore Autopilot and use the flags you pass.             |
 
 ## Stage toggles (keyword flags)
 
@@ -71,5 +71,6 @@ Light & color: `--lighting_strength`, `--raw_exposure_strength`,
 Resolution: `--resolution_unit`, `--default_resolution`.
 
 {: .note }
+
 > `--format_output` is the output-format flag (not `--format`). See the note on the
 > [Gigapixel page](gigapixel.md#flags).

@@ -17,10 +17,10 @@ A key feature of `topyaz` is its ability to control Topaz Photo AI beyond the st
 
 **Workflow:**
 
-1.  **Backup**: A safe backup of the current preferences file (`~/Library/Preferences/com.topazlabs.Topaz Photo AI.plist`) is created.
-2.  **Modify**: The user-provided parameters (e.g., `face_strength`, `denoise_model`) are written into the `.plist` file, overriding the default autopilot settings.
-3.  **Execute**: The standard `tpai` command-line tool is executed. It reads the modified preferences file and applies the enhanced settings during processing.
-4.  **Restore**: The original preferences file is restored from the backup, ensuring that the user's GUI settings are not permanently altered.
+1. **Backup**: A safe backup of the current preferences file (`~/Library/Preferences/com.topazlabs.Topaz Photo AI.plist`) is created.
+1. **Modify**: The user-provided parameters (e.g., `face_strength`, `denoise_model`) are written into the `.plist` file, overriding the default autopilot settings.
+1. **Execute**: The standard `tpai` command-line tool is executed. It reads the modified preferences file and applies the enhanced settings during processing.
+1. **Restore**: The original preferences file is restored from the backup, ensuring that the user's GUI settings are not permanently altered.
 
 This process is handled by the `PhotoAIPreferences` class in `src/topyaz/products/photo_ai/preferences.py` and is wrapped in a context manager to guarantee restoration even if errors occur.
 
@@ -52,9 +52,11 @@ When a user runs a command like:
 `topyaz video input.mp4 --scale 2 --model amq-13 --interpolate --fps 60`
 
 `topyaz` builds an `ffmpeg` command that looks something like this:
+
 ```bash
 /Applications/Topaz\ Video\ AI.app/Contents/MacOS/ffmpeg -i input.mp4 -vf "tvai_up=model=amq-13:scale=2,tvai_fi=model=chr-2:fps=60" -c:v hevc_videotoolbox ... output.mp4
 ```
+
 The `VideoAIParams` class in `src/topyaz/products/video_ai/params.py` is responsible for validating parameters and building this filter chain.
 
 ### 3.1. Environment Variables

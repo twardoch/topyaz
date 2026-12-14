@@ -28,11 +28,11 @@ topyaz version
 
 `topyaz` is a wrapper. It runs the Topaz apps you already have, so install them first:
 
-| Product | What topyaz calls | License note |
-|---|---|---|
-| Gigapixel AI | the bundled `gigapixel` CLI | **Pro license required** for CLI use |
-| Photo AI | the `tpai` command-line tool | standard license |
-| Video AI | the `ffmpeg` build shipped with Video AI | standard license |
+| Product      | What topyaz calls                        | License note                         |
+| ------------ | ---------------------------------------- | ------------------------------------ |
+| Gigapixel AI | the bundled `gigapixel` CLI              | **Pro license required** for CLI use |
+| Photo AI     | the `tpai` command-line tool             | standard license                     |
+| Video AI     | the `ffmpeg` build shipped with Video AI | standard license                     |
 
 On macOS these live inside the app bundles under `/Applications`. `topyaz` looks for
 them there by default. If yours are elsewhere, point to them — see

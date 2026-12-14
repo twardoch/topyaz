@@ -8,6 +8,7 @@ The project earns a version number. The test suite is green, types check clean, 
 the docs describe what actually ships.
 
 ### Fixed
+
 - **Photo AI ran its default path into a wall.** Every plain `topyaz photo` call was
   routed into the preferences-manipulation branch and failed with
   `Invalid autopilot parameter: Invalid face_detection: None`. Autopilot detection now
@@ -22,6 +23,7 @@ the docs describe what actually ships.
   `core/config.py`; a subprocess env dict correctly typed in `execution/local.py`.
 
 ### Changed
+
 - **Tests pass.** Rewrote the stale suite against the real API and mocked Topaz
   binaries so it runs with none installed. 176 tests, all green; benchmarks collect.
 - **Types are clean.** `mypy --strict`-level config now reports zero errors across
@@ -35,6 +37,7 @@ the docs describe what actually ships.
   `--import-mode=importlib` (fixes the `test_api.py` basename collision across products).
 
 ### Added
+
 - **Documentation site** under `docs/` (Jekyll + remote Just the Docs): home,
   installation, per-command references for `giga` / `photo` / `video`, and configuration.
 - **Project icon** at `docs/assets/icon.png`.
@@ -42,39 +45,39 @@ the docs describe what actually ships.
 ## [Unreleased] - Modernization and QA Enhancements - 2025-06-23
 
 ### Changed
-- **Package Management:**
-    - Verified and confirmed `pyproject.toml` uses modern Hatch setup.
-    - Integrated `uv` for lock file generation (`uv.lock`) and added `make lock` target.
-    - Ensured `ruff` and `mypy` are used for QA as per modern standards.
-- **Codebase Modernization:**
-    - Upgraded Python syntax using `pyupgrade` (targeting py310+).
-    - Applied extensive linting and formatting using `Ruff`, resolving numerous issues (FBT, PLC, PLR, S, B, ARG, etc.) for improved code quality and consistency.
-    - Refactored code for clarity, fixed minor bugs uncovered during linting and testing (e.g., import paths, error handling logic).
-- **Convenience Structures:**
-    - Added a `Makefile` with common development tasks: `setup-dev`, `lock`, `fmt`, `lint`, `test`, `test-cov`, `build`, `docs`, `clean`.
-- **GitHub Actions & Commit Hooks:**
-    - Enhanced `.github/workflows/push.yml`:
-        - Added Mypy type checking step.
-        - Added a step to verify `uv.lock` consistency.
-        - Switched test dependency installation to use `uv pip sync` with the lock file.
-    - Enhanced `.pre-commit-config.yaml`:
-        - Added `mypy` hook for pre-commit type checking.
-        - Added a local hook to check `uv.lock` consistency and prompt for staging if updated.
-        - Corrected `ruff-format` hook ID and added `--exit-non-zero-on-fix` to `ruff` lint hook.
-        - Updated `pre-commit-hooks` revision.
-- **Versioning:**
-    - Verified `hatch-vcs` functionality for semantic versioning based on git tags. Dynamic version generation confirmed during builds.
-- **Testing:**
-    - Added a new test suite for `core.config` (`tests/core/test_config.py`) with 13 tests covering various aspects of configuration management.
-    - Added a new test suite for `products.gigapixel.api` (`tests/products/gigapixel/test_api.py`) with 13 tests covering parameter validation, command building, output parsing, and processing logic (using mocks).
-    - Refactored existing tests in `tests/test_refactoring.py` by moving Gigapixel-specific tests to the new API test file.
-    - All 36 current tests are passing.
-    - Achieved initial test coverage of 45%.
-    - Set up a robust (though sandbox-specific) test execution script `run_tests.py` (now removed) to handle dependencies correctly for `uv run`.
-    - Added `Pillow` as a main dependency and `pyyaml` as a test dependency, updating `uv.lock`.
-- **Documentation (Initial for this step):**
-    - This changelog entry. README updates will follow.
 
+- **Package Management:**
+  - Verified and confirmed `pyproject.toml` uses modern Hatch setup.
+  - Integrated `uv` for lock file generation (`uv.lock`) and added `make lock` target.
+  - Ensured `ruff` and `mypy` are used for QA as per modern standards.
+- **Codebase Modernization:**
+  - Upgraded Python syntax using `pyupgrade` (targeting py310+).
+  - Applied extensive linting and formatting using `Ruff`, resolving numerous issues (FBT, PLC, PLR, S, B, ARG, etc.) for improved code quality and consistency.
+  - Refactored code for clarity, fixed minor bugs uncovered during linting and testing (e.g., import paths, error handling logic).
+- **Convenience Structures:**
+  - Added a `Makefile` with common development tasks: `setup-dev`, `lock`, `fmt`, `lint`, `test`, `test-cov`, `build`, `docs`, `clean`.
+- **GitHub Actions & Commit Hooks:**
+  - Enhanced `.github/workflows/push.yml`:
+    - Added Mypy type checking step.
+    - Added a step to verify `uv.lock` consistency.
+    - Switched test dependency installation to use `uv pip sync` with the lock file.
+  - Enhanced `.pre-commit-config.yaml`:
+    - Added `mypy` hook for pre-commit type checking.
+    - Added a local hook to check `uv.lock` consistency and prompt for staging if updated.
+    - Corrected `ruff-format` hook ID and added `--exit-non-zero-on-fix` to `ruff` lint hook.
+    - Updated `pre-commit-hooks` revision.
+- **Versioning:**
+  - Verified `hatch-vcs` functionality for semantic versioning based on git tags. Dynamic version generation confirmed during builds.
+- **Testing:**
+  - Added a new test suite for `core.config` (`tests/core/test_config.py`) with 13 tests covering various aspects of configuration management.
+  - Added a new test suite for `products.gigapixel.api` (`tests/products/gigapixel/test_api.py`) with 13 tests covering parameter validation, command building, output parsing, and processing logic (using mocks).
+  - Refactored existing tests in `tests/test_refactoring.py` by moving Gigapixel-specific tests to the new API test file.
+  - All 36 current tests are passing.
+  - Achieved initial test coverage of 45%.
+  - Set up a robust (though sandbox-specific) test execution script `run_tests.py` (now removed) to handle dependencies correctly for `uv run`.
+  - Added `Pillow` as a main dependency and `pyyaml` as a test dependency, updating `uv.lock`.
+- **Documentation (Initial for this step):**
+  - This changelog entry. README updates will follow.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -153,6 +156,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - When disabling features: pass flag with `enabled=false` (e.g., `--upscale enabled=false`)
 
 - **Critical Issue #3**: Improved Video AI authentication validation
+
   - Enhanced `_validate_video_ai_auth` function to check multiple auth file locations
   - Added correct auth file path: `/Applications/Topaz Video AI.app/Contents/Resources/models/auth.tpz`
   - Improved logging levels (debug vs warning vs info) for better user experience

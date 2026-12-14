@@ -43,10 +43,10 @@ You keep the models and the licenses; you lose the clicking.
 ## Start here
 
 1. [Installation](installation.md) — install `topyaz` and point it at your Topaz apps.
-2. [Gigapixel AI](gigapixel.md) — the `giga` command reference.
-3. [Photo AI](photo.md) — the `photo` command reference.
-4. [Video AI](video.md) — the `video` command reference.
-5. [Configuration](configuration.md) — executable paths, defaults, and environment variables.
+1. [Gigapixel AI](gigapixel.md) — the `giga` command reference.
+1. [Photo AI](photo.md) — the `photo` command reference.
+1. [Video AI](video.md) — the `video` command reference.
+1. [Configuration](configuration.md) — executable paths, defaults, and environment variables.
 
 ## Status
 

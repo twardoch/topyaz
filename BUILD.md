@@ -262,12 +262,14 @@ The project uses GitHub Actions for automated CI/CD:
 ### Workflows
 
 1. **Build & Test** (`.github/workflows/push.yml`)
+
    - Triggers on push to main branch and pull requests
    - Runs code quality checks (ruff, mypy)
    - Tests on multiple Python versions and platforms
    - Builds and verifies packages
 
-2. **Release** (`.github/workflows/release.yml`)
+1. **Release** (`.github/workflows/release.yml`)
+
    - Triggers on git tags matching `v*`
    - Runs comprehensive tests
    - Builds Python packages and binaries
@@ -277,11 +279,13 @@ The project uses GitHub Actions for automated CI/CD:
 ### Platform Support
 
 CI/CD runs on:
+
 - **Linux**: Ubuntu Latest
-- **macOS**: macOS Latest  
+- **macOS**: macOS Latest
 - **Windows**: Windows Latest
 
 With Python versions:
+
 - Python 3.10
 - Python 3.11
 - Python 3.12
@@ -297,6 +301,7 @@ v<MAJOR>.<MINOR>.<PATCH>[-<PRERELEASE>][+<BUILD>]
 ```
 
 Examples:
+
 - `v1.0.0` - Release version
 - `v1.0.0-alpha.1` - Pre-release version
 - `v1.0.0+build.1` - Build metadata
@@ -304,23 +309,27 @@ Examples:
 ### Creating Releases
 
 1. **Create a git tag**:
+
    ```bash
    git tag v1.0.0
    git push origin v1.0.0
    ```
 
-2. **Or use the release script**:
+1. **Or use the release script**:
+
    ```bash
    python scripts/release.py 1.0.0
    ```
 
-3. **Or use make**:
+1. **Or use make**:
+
    ```bash
    make tag VERSION=1.0.0
    make release VERSION=1.0.0
    ```
 
 The GitHub Actions will automatically:
+
 - Run tests
 - Build packages and binaries
 - Publish to PyPI
@@ -380,27 +389,32 @@ The following environment variables can be used:
 ### Typical Development Process
 
 1. **Set up environment**:
+
    ```bash
    make install
    ```
 
-2. **Make changes and test**:
+1. **Make changes and test**:
+
    ```bash
    make test-coverage
    make lint
    ```
 
-3. **Build and verify**:
+1. **Build and verify**:
+
    ```bash
    make build
    ```
 
-4. **Run full CI pipeline**:
+1. **Run full CI pipeline**:
+
    ```bash
    make ci
    ```
 
-5. **Create release**:
+1. **Create release**:
+
    ```bash
    make release VERSION=1.0.0
    ```
@@ -432,18 +446,22 @@ pre-commit run --all-files
 ### Common Issues
 
 1. **Import errors in tests**:
+
    - Ensure package is installed: `make install`
    - Check Python path and virtual environment
 
-2. **Binary build failures**:
+1. **Binary build failures**:
+
    - Install PyInstaller: `pip install pyinstaller`
    - Check hidden imports in `topyaz.spec`
 
-3. **Release failures**:
+1. **Release failures**:
+
    - Check git tags and remote repository
    - Verify PyPI credentials and permissions
 
-4. **CI/CD failures**:
+1. **CI/CD failures**:
+
    - Check GitHub Actions logs
    - Verify secrets and permissions
 
@@ -458,8 +476,8 @@ pre-commit run --all-files
 To contribute to the build system:
 
 1. Fork the repository
-2. Create a feature branch
-3. Make changes and test thoroughly
-4. Submit a pull request
+1. Create a feature branch
+1. Make changes and test thoroughly
+1. Submit a pull request
 
 The CI/CD system will automatically test your changes across all supported platforms and Python versions.

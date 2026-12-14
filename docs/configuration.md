@@ -14,16 +14,16 @@ These flags come *before* the command and apply to every product:
 topyaz --verbose --dry_run --timeout=7200 giga ./photos --model=hf
 ```
 
-| Option | Default | Meaning |
-|---|---|---|
-| `--output_dir` | — | Default output directory for all commands. |
-| `--config_file` | `~/.topyaz/_config.yaml` | Path to a config file. |
-| `--parallel_jobs` | `1` | Parallel job count (not yet implemented). |
-| `--timeout` | `3600` | Per-command timeout, in seconds. |
-| `--backup_originals` | off | Copy each original before processing it. |
-| `--preserve_structure` | on | Mirror the input directory tree in the output. |
-| `--dry_run` | off | Build and print the command without running it. |
-| `--verbose` | off | Debug-level logging. |
+| Option                 | Default                  | Meaning                                         |
+| ---------------------- | ------------------------ | ----------------------------------------------- |
+| `--output_dir`         | —                        | Default output directory for all commands.      |
+| `--config_file`        | `~/.topyaz/_config.yaml` | Path to a config file.                          |
+| `--parallel_jobs`      | `1`                      | Parallel job count (not yet implemented).       |
+| `--timeout`            | `3600`                   | Per-command timeout, in seconds.                |
+| `--backup_originals`   | off                      | Copy each original before processing it.        |
+| `--preserve_structure` | on                       | Mirror the input directory tree in the output.  |
+| `--dry_run`            | off                      | Build and print the command without running it. |
+| `--verbose`            | off                      | Debug-level logging.                            |
 
 `--dry_run` is the safe way to see exactly what `topyaz` will ask Topaz to do.
 
@@ -32,10 +32,10 @@ topyaz --verbose --dry_run --timeout=7200 giga ./photos --model=hf
 `topyaz` resolves configuration in this order, later sources winning:
 
 1. Built-in defaults.
-2. The config file at `~/.topyaz/_config.yaml`.
-3. A file passed with `--config_file`.
-4. Environment variables prefixed `TOPYAZ_`.
-5. Flags on the command line.
+1. The config file at `~/.topyaz/_config.yaml`.
+1. A file passed with `--config_file`.
+1. Environment variables prefixed `TOPYAZ_`.
+1. Flags on the command line.
 
 ## Config file
 

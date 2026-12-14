@@ -3,21 +3,25 @@
 **topyaz** is a Python CLI wrapper that unifies Topaz Labs' three AI products (Video AI, Gigapixel AI, Photo AI) into a single command-line interface for professional batch processing workflows.
 
 **🎯 Core Purpose:**
+
 - Single CLI tool for all Topaz products instead of using separate GUIs
 - Enable remote processing via SSH on powerful machines
 - Batch operations with progress monitoring and error recovery
 
 **📋 Requirements:**
+
 - macOS 11+ (Topaz products are Mac-focused)
 - Gigapixel AI Pro license ($499/year) for CLI access
 - 16GB+ RAM, 80GB+ storage for models
 
 **🚧 Current Status:**
+
 - **Planning Stage**: Extensive specification (SPEC.md) and documentation written
 - **Implementation**: Minimal skeleton code - most features in TODO.md are unimplemented
 - **Architecture**: Designed around unified `TopyazCLI` class using Python Fire for CLI generation
 
 **💡 Key Value:**
+
 - ~2x faster than GUI for batch operations
 - Remote execution on GPU servers
 - Unified interface across Video AI (upscaling), Gigapixel AI (image enhancement), Photo AI (auto-enhancement)
@@ -42,7 +46,7 @@
 - Reduce cognitive load, beautify code
 - Modularize repeated logic into concise, single-purpose functions
 - Favor flat over nested structures
-- Consistently keep, document, update and consult the holistic overview mental image of the codebase. 
+- Consistently keep, document, update and consult the holistic overview mental image of the codebase.
 
 ## Keep track of paths
 
@@ -69,12 +73,12 @@ In each source file, maintain the up-to-date `this_file` record that shows the p
 # this_file: PATH_TO_CURRENT_FILE
 ```
 
-Work in rounds: 
+Work in rounds:
 
-- Create `PLAN.md` as a detailed flat plan with `[ ]` items. 
-- Identify the most important TODO items, and create `TODO.md` with `[ ]` items. 
-- Implement the changes. 
-- Update `PLAN.md` and `TODO.md` as you go. 
+- Create `PLAN.md` as a detailed flat plan with `[ ]` items.
+- Identify the most important TODO items, and create `TODO.md` with `[ ]` items.
+- Implement the changes.
+- Update `PLAN.md` and `TODO.md` as you go.
 - After each round of changes, update `CHANGELOG.md` with the changes.
 - Update `README.md` to reflect the changes.
 
@@ -90,9 +94,6 @@ When you’re finished, print "Wait, but" to go back, think & reflect, revise & 
 
 Be creative, diligent, critical, relentless & funny!
 
-
-
-
 # main-overview
 
 ## Development Guidelines
@@ -103,36 +104,45 @@ Be creative, diligent, critical, relentless & funny!
 - Always provide a complete PLAN with REASONING based on evidence from code and logs before making changes.
 - Explain your OBSERVATIONS clearly, then provide REASONING to identify the exact issue. Add console logs when needed to gather more information.
 
-
 The topyaz project implements a unified command-line interface for Topaz Labs' AI products, focusing on three key business domains:
 
 ### Product Integration (Importance: 95)
+
 Core business logic integrating Topaz Labs' AI products:
+
 - Video AI processing capabilities in `topyaz/products/_video_ai.py`
-- Gigapixel AI upscaling features in `topyaz/products/gigapixel_ai.py`  
+- Gigapixel AI upscaling features in `topyaz/products/gigapixel_ai.py`
 - Photo AI enhancement tools in `topyaz/products/_photo_ai.py`
 
 ### Remote Processing Architecture (Importance: 85)
+
 Remote execution system enabling distributed processing:
+
 - SSH-based remote task execution in `topyaz/execution/remote.py`
 - Secure file transfer protocols for media processing
 - Hardware optimization detection for Apple Silicon/Intel systems
 
-### Batch Processing Engine (Importance: 80) 
+### Batch Processing Engine (Importance: 80)
+
 Intelligent batch operations management:
+
 - Progress monitoring with ETA calculations
 - Error handling and recovery mechanisms
 - Model-specific processing parameter management
 
 ### License and Security (Importance: 75)
+
 Business policy enforcement:
+
 - Pro license verification for Gigapixel AI features
 - SSH key-based authentication
 - Command injection prevention
 - System requirement validation
 
 ### Configuration Management (Importance: 70)
+
 Domain-specific settings control:
+
 - YAML-based configuration system
 - Remote host configurations
 - Product-specific default parameters
@@ -141,4 +151,3 @@ Domain-specific settings control:
 The project focuses on abstracting complex AI processing workflows into a unified interface while maintaining security and performance optimization across distributed systems.
 
 $END$
-
